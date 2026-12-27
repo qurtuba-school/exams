@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>استعلام لجان الاختبارات | متوسطة قرطبة المتقدمة - بنين</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #00285e;
+      --navy-dark: #001b40;
+      --navy-light: #0d4287;
+      --gold: #d49b1a;
+      --gold-bright: #f0b929;
+      --gold-soft: #fdf6e3;
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --text: #10203a;
+      --muted: #5a6b85;
+      --border: #dde4ef;
+      --success: #0f766e;
+      --warn-bg: #fff8e6;
+      --warn-border: #f0b929;
+      --warn-text: #7c5100;
+      --shadow: 0 14px 36px rgba(0, 40, 94, 0.10);
+      --shadow-sm: 0 4px 14px rgba(0, 40, 94, 0.06);
+      --radius: 20px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #e6eef9 0%, var(--bg) 52%, #edf1f8 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 14px 40px;
+      line-height: 1.6;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+    }
+
+    /* Header Card */
+    .hero {
+      background: linear-gradient(145deg, var(--navy-dark) 0%, var(--navy) 55%, var(--navy-light) 100%);
+      border-radius: 24px;
+      padding: 26px 22px 24px;
+      text-align: center;
+      color: #fff;
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 18px;
+      border-bottom: 4px solid var(--gold-bright);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(240, 185, 41, 0.16) 0%, transparent 34%),
+        radial-gradient(circle at 88% 82%, rgba(240, 185, 41, 0.14) 0%, transparent 36%);
+      pointer-events: none;
+    }
+
+    .logo-wrap {
+      position: relative;
+      z-index: 1;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 14px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      border: 3px solid var(--gold-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 14px;
+      display: block;
+    }
+
+    .hero-badge {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      background: rgba(240, 185, 41, 0.18);
+      color: #ffe28a;
+      border: 1px solid rgba(240, 185, 41, 0.45);
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
+    }
+
+    .hero h1 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.55rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .hero p {
+      position: relative;
+      z-index: 1;
+      font-size: 0.96rem;
+      color: rgba(255, 255, 255, 0.88);
+      font-weight: 600;
+    }
+
+    /* Search Card */
+    .search-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .search-label {
+      display: block;
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .search-hint {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 12px;
+    }
+
+    .search-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1.03rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #f8fafd;
+      border: 2px solid #cfd9e8;
+      border-radius: 14px;
+      padding: 14px 44px 14px 44px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--navy);
+      background: #ffffff;
+      box-shadow: 0 0 0 4px rgba(0, 40, 94, 0.10);
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+      width: 20px;
+      height: 20px;
+    }
+
+    .clear-btn {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      background: #e5ebf4;
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+
+    .clear-btn:hover {
+      background: #d3dced;
+    }
+
+    .clear-btn.visible {
+      display: flex;
+    }
+
+    .btn-primary {
+      width: 100%;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 14px 20px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 40, 94, 0.20);
+      transition: transform 0.12s, box-shadow 0.2s, filter 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 24px rgba(0, 40, 94, 0.26);
+    }
+
+    .btn-primary:active {
+      transform: translateY(1px);
+    }
+
+    /* Results Area */
+    .results-area {
+      display: none;
+      margin-bottom: 18px;
+    }
+
+    .results-area.visible {
+      display: block;
+      animation: fadeUp 0.28s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Empty / Error State */
+    .status-box {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid #f1d7d7;
+      border-right: 5px solid #dc2626;
+    }
+
+    .status-box h3 {
+      color: #991b1b;
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .status-box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* Multi-match List */
+    .matches-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .matches-header {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.98rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .matches-count {
+      background: var(--gold-soft);
+      color: #8a6200;
+      border: 1px solid #f2d488;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      padding: 2px 10px;
+      font-weight: 800;
+    }
+
+    .matches-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .match-item {
+      width: 100%;
+      text-align: right;
+      font-family: inherit;
+      background: #f8fafd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .match-item:hover {
+      background: #eef4fc;
+      border-color: var(--navy);
+    }
+
+    .match-name {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 0.96rem;
+      display: block;
+    }
+
+    .match-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .match-pill {
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 800;
+      border-radius: 10px;
+      padding: 5px 11px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Ticket Result Card */
+    .ticket-card {
+      background: var(--card);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 2px solid var(--navy);
+    }
+
+    .ticket-top {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 3px solid var(--gold-bright);
+    }
+
+    .ticket-top-title {
+      font-size: 1rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .grade-chip {
+      background: var(--gold-bright);
+      color: var(--navy-dark);
+      font-size: 0.8rem;
+      font-weight: 900;
+      padding: 4px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ticket-body {
+      padding: 22px 20px;
+    }
+
+    .student-name-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .student-name {
+      font-size: 1.32rem;
+      font-weight: 900;
+      color: var(--navy-dark);
+      margin-bottom: 18px;
+      line-height: 1.4;
+    }
+
+    .committee-hero {
+      background: linear-gradient(135deg, #fdf8ea 0%, #f9efd0 100%);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .committee-hero-label {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #7c5100;
+      margin-bottom: 4px;
+    }
+
+    .committee-number {
+      font-size: 2.3rem;
+      font-weight: 900;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .committee-location {
+      margin-top: 8px;
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .detail-item {
+      background: #f6f9fd;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .detail-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .detail-value {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      direction: ltr;
+      text-align: right;
+      word-break: break-word;
+    }
+
+    .detail-value.rtl-val {
+      direction: rtl;
+    }
+
+    .note-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .ticket-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      min-width: 130px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      border-radius: 12px;
+      padding: 11px 14px;
+      cursor: pointer;
+      border: 1.5px solid var(--navy);
+      background: #ffffff;
+      color: var(--navy);
+      transition: background 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      background: #eef4fc;
+    }
+
+    .btn-secondary.gold {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+      color: #6b4700;
+    }
+
+    .btn-secondary.gold:hover {
+      background: #f9ecc6;
+    }
+
+    /* Overview Toggle */
+    .overview-wrap {
+      margin-top: 6px;
+      margin-bottom: 18px;
+    }
+
+    .overview-toggle {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.15s;
+    }
+
+    .overview-toggle:hover {
+      background: #ffffff;
+    }
+
+    .overview-panel {
+      display: none;
+      margin-top: 10px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .overview-panel.open {
+      display: block;
+      animation: fadeUp 0.22s ease-out;
+    }
+
+    .comm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: 10px;
+    }
+
+    .comm-tile {
+      background: #f7f9fc;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .comm-tile strong {
+      display: block;
+      color: var(--navy);
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .comm-tile span {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .comm-tile .comm-cnt {
+      color: var(--navy-light);
+      margin-top: 3px;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: auto;
+      padding-top: 10px;
+    }
+
+    .footer strong {
+      color: var(--navy);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--navy-dark);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      transition: transform 0.25s, opacity 0.25s;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 1.32rem; }
+      .details-grid { grid-template-columns: 1fr; }
+      .student-name { font-size: 1.18rem; }
+      .committee-number { font-size: 2rem; }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      .search-card, .overview-wrap, .ticket-actions, .footer, .toast {
+        display: none !important;
+      }
+      .hero {
+        box-shadow: none;
+        border: 2px solid var(--navy);
+        color: var(--navy);
+        background: #fff;
+        padding: 16px;
+      }
+      .hero p, .hero-badge {
+        color: var(--navy);
+      }
+      .ticket-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+      .ticket-top {
+        background: var(--navy) !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .committee-hero {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="logo-wrap">
+        <img src="data:image/jpeg;base64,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" alt="شعار متوسطة قرطبة المتقدمة - بنين" />
+      </div>
+      <div class="hero-badge">بوابة الاختبارات</div>
+      <h1>استعلام مقر لجنة الاختبار</h1>
+      <p>متوسطة قرطبة المتقدمة - بنين</p>
+    </header>
+
+    <section class="search-card" aria-label="البحث عن الطالب">
+      <label class="search-label" for="queryInput">ابحث باسم الطالب أو رقم الهوية</label>
+      <p class="search-hint">يمكنك كتابة الاسم الأول والأخير، أو رقم الهوية الوطنية، أو رقم الجلوس.</p>
+      <div class="input-group">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="m21 21-4.3-4.3"></path>
+        </svg>
+        <input
+          id="queryInput"
+          class="search-input"
+          type="text"
+          autocomplete="off"
+          placeholder="مثال: أحمد الخراز أو 1170689556"
+        />
+        <button id="clearBtn" class="clear-btn" type="button" aria-label="مسح البحث">×</button>
+      </div>
+      <button id="searchBtn" class="btn-primary" type="button">
+        <span>عرض مقر اللجنة</span>
+      </button>
+    </section>
+
+    <section id="resultsArea" class="results-area" aria-live="polite"></section>
+
+    <section class="overview-wrap">
+      <button id="overviewToggle" class="overview-toggle" type="button" aria-expanded="false">
+        <span>توزيع اللجان حسب الصفوف (8 لجان · 220 طالباً)</span>
+        <span id="overviewArrow">▾</span>
+      </button>
+      <div id="overviewPanel" class="overview-panel">
+        <div id="commGrid" class="comm-grid"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>مع أطيب التمنيات بالتوفيق والنجاح لطلاب <strong>متوسطة قرطبة المتقدمة - بنين</strong></p>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script>
+    // يمكن للمشرف إضافة أسماء القاعات أو الأدوار هنا لتظهر تلقائياً للطالب:
+    // مثال: 1: "الدور الأول - فصل 2/1",
+    const COMMITTEE_LOCATIONS = {
+      1: "",
+      2: "",
+      3: "",
+      4: "",
+      5: "",
+      6: "",
+      7: "",
+      8: ""
+    };
+
+    const STUDENTS = [{"seat":"073000100","name":"ابراهيم راشد عبدالعزيز الشويبي","id":"1167943354","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000101","name":"احمد عبدالعليم احمد الاهدل","id":"2355088002","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000102","name":"اصيل يوسف سعود آل حاتم","id":"1173233675","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000103","name":"اياد مشعل علي الحجيلي","id":"1168398111","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000104","name":"أحمد عبدالرحمن أحمد الخراز","id":"1170689556","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000105","name":"أسامه احمد سلمان الفيفي","id":"1170619967","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000106","name":"أسامه راشد عبدالعزيز الشويبي","id":"1167943297","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000107","name":"باسل ابراهيم عايض الرحيلي","id":"1171448218","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000108","name":"تميم بن محمد بن اسماعيل عتيق","id":"1171118100","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000109","name":"حمد بن محمد بن حمد بن غيث","id":"1170122475","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000110","name":"حمد محمد حمد الدوسري","id":"1171107442","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000111","name":"خطاب بن ابراهيم بن اسماعيل عتيق","id":"1171027103","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000112","name":"راشد بن عبدالرحمن بن راشد ال خرعان","id":"1168264776","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000113","name":"راكان عبدالرحمن عبدالعزيز بن سحمان","id":"1170222085","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000114","name":"رزن حسن رزن القحطاني","id":"1165879816","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000115","name":"ريان عبدالرحمن راشد بن سيف","id":"1170092389","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000116","name":"زياد حزام - عبدالكريم","id":"1166473171","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000117","name":"سعد عبدالرحمن سعيد القحطاني","id":"1170641706","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000118","name":"سعود حسين عايض القحطاني","id":"1168584397","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000119","name":"سعود مشاري غازي المطيري","id":"1172936369","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000120","name":"سعود ناصر عبدالله المهنا","id":"1170702748","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000121","name":"سلطان راشد بن مطر المطيري","id":"1172714394","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000122","name":"سلطان سلمان عبدالله عقيل","id":"1167739315","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000123","name":"سلمان احمد سلمان الغامدي","id":"1170525552","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000124","name":"سلمان هاني فيحان النفيعي","id":"1171528829","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000125","name":"سيف الدين سامح السيد دبوره","id":"2373929542","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000126","name":"صالح فهد بن صالح الذياب","id":"1168563821","grade":"الأول المتوسط","dept":"التعليم العام","comm":6,"note":""},{"seat":"073000127","name":"عادل عبدالله بن عبده بن محمد طحاشي","id":"1171874181","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000128","name":"عباده احمد محمد يعقوب","id":"2525155756","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000129","name":"عبد العزيز بن سعود بن محمد بن فائز الصالحي الحربي","id":"1167167798","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000130","name":"عبدالاله بن فهد بن خضر بن علي القرابيه الزهراني","id":"1169057468","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000131","name":"عبدالاله محمد بن ناصر العنيزان","id":"1171898115","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000132","name":"عبدالرحمن مسفر محمد آل دريس","id":"1170475907","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000133","name":"عبدالرحمن ناصر عبدالله القحطاني","id":"1175157112","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000134","name":"عبدالعزيز بن بدر بن عبدالرحمن النمشان","id":"1171695917","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000135","name":"عبدالعزيز بن خالد بن محمد بن موسى الموسى","id":"1169855614","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000136","name":"عبدالله بن معاذ بن يوسف العويس","id":"1171428202","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000137","name":"عبدالله بن نايف بن راشد الدوسري","id":"1166239937","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000138","name":"عبدالله عبدالعزيز راشد الصائغ","id":"1170514044","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000139","name":"عبدالله محمد عبدالله آل حريمل","id":"1168238457","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000140","name":"عبدالله محمد عيسى بن رضيان","id":"1160072649","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000141","name":"عبدالله ملفي مرشد الدوسري","id":"1184292462","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000142","name":"عبدالله ناصر فهد الدوسري","id":"1175198264","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000143","name":"عبدالمجيد محمد نصيب الهتمي","id":"1167398740","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000144","name":"عبدالملك احمد عبدالله العبدالعزيز","id":"1189768920","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000145","name":"عبدالملك هشام مرزوق البليهش","id":"1168976247","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000146","name":"عمر احمد فرحان البوصي","id":"1172588749","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000147","name":"عمر ليث نعيم ابوسيف","id":"2381024518","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000148","name":"غازي بن مفرح بن غازي السعدوني","id":"1173568856","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000149","name":"غالب سعد غالب السبيعي","id":"1168897435","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000150","name":"فارس ابراهيم علي الحيده","id":"1169758578","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000151","name":"فارس احمد بن جارالله الحارثي","id":"1169504626","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000152","name":"فهد بندر فهد القحطاني","id":"1170429524","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000153","name":"فهد سعود حمد الخنفري","id":"1170449084","grade":"الأول المتوسط","dept":"التعليم العام","comm":7,"note":""},{"seat":"073000154","name":"فواز حسن غرم الشهري","id":"1168218608","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000155","name":"فيصل بن ابراهيم بن يحي الطريقي","id":"1170656969","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000156","name":"فيصل بن عبد الله ابراهيم بن سعيدان","id":"1169427828","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000157","name":"مؤيد بندر زيد آل سليم","id":"1170039208","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000158","name":"ماجد بن باسل بن غازي بن حمدان العتيبي","id":"1176207874","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000159","name":"ماجد مشعل بن مسفر بن مسلم الغنامي العتيبي","id":"1167908324","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000160","name":"محمد بن سعد بن محمد آل فروان اليامي","id":"1170138257","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000161","name":"محمد بن صالح بن عبدالله العقيلي","id":"1171702853","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000162","name":"محمد بن عبدالرحمن بن محمد آل فواز","id":"1171758699","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000163","name":"محمد بن ناصر بن مناحي القحطاني","id":"1174377851","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000164","name":"محمد بن ورثان بن محمد بن الورثان","id":"1172303230","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000165","name":"محمد سعد محمد بن عتيق","id":"1168951190","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000166","name":"محمد سلطان محمد الخرعان","id":"1169961768","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000167","name":"محمد عادل محمد الدباغ","id":"1170713349","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000168","name":"محمد عبدالله فهد آل حجي","id":"1166424125","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000169","name":"محمد منصور محمد ال جريد","id":"1167271087","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000170","name":"مشاري فهد حسين القحطاني","id":"1171331018","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000171","name":"ناصر بن سعود بن عبدالرحمن بن عبدالله صويلح","id":"1169823851","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000172","name":"نايف بن فيصل بن ابراهيم الوايل","id":"1165974013","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000173","name":"نواف خالد محمد آل سلمه","id":"1172456699","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000174","name":"هتان عبدالعزيز حسن معيني","id":"1168504007","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000175","name":"هزاع خالد هزاع ناصر","id":"1170312423","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000176","name":"هلال عبدالله هلال الزهراني","id":"1168216941","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000177","name":"ياسر بن سطام بن محمد الصويلح","id":"1169585658","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000178","name":"يزيد خالد سليمان النويصر","id":"1171026147","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000179","name":"يوسف بن ابراهيم بن يحيى مسرحي","id":"1170521965","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"073000180","name":"يوسف عيسى مقبل الشرعبي","id":"2637076726","grade":"الأول المتوسط","dept":"التعليم العام","comm":8,"note":""},{"seat":"083000200","name":"ابراهيم بن عبدالعزيز بن ابراهيم الدكان","id":"1167282092","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000201","name":"ابراهيم عبدالله ابراهيم الحميد","id":"1167704988","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000202","name":"ابراهيم ماجد بن عبدالله بن موزان","id":"1167023553","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000203","name":"احمد زياد سعد عبد الله","id":"1172806430","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000204","name":"ايهم محمد قايد الفاطمي","id":"4434972867","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000205","name":"أحمد ماجد بن أحمد أبو دجين","id":"1166707818","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000206","name":"أنس بن عبدالله بن منصور بن محمد الطريفي البقمي","id":"1163113085","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000207","name":"باسل علي سالم آل سلطان","id":"1163689829","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000208","name":"تركي سلطان تركى بن تويم","id":"1166985190","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000209","name":"تركي فهد عبدالهادي القحطاني","id":"1167399128","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000210","name":"تميم بن مشرف بن زايد ال يعن الله العمري","id":"1165221282","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000211","name":"جاسر احمد يحي حامظي","id":"1167868155","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000212","name":"حسام محمد راشد السعودي","id":"1166785954","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000213","name":"حسن محمد حسن القحطاني","id":"1166647899","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000214","name":"خالد بن سلطان بن موسى حامدي","id":"1167501343","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000215","name":"خالد بن صابر بن شافي بن صابر الصخيبري الدوسري","id":"1166102838","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000216","name":"خالد راشد بن سعد حركان","id":"1166162840","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000217","name":"خالد فهد حسين القحطاني","id":"1164790758","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000218","name":"خالد فهد عبدالله العتيبي","id":"1165503168","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000219","name":"ذعار بن عايض بن محمد الشامري العجمي","id":"1166794485","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000220","name":"ذيب بن فالح بن ناصر الملحي السبيعي","id":"1174802130","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000221","name":"ريان أحمد بن محمد الكليه","id":"1165494103","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000222","name":"ريان يوسف سعد سلمان","id":"1164872358","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000223","name":"سعد ابراهيم سعد بن جديع","id":"1157625706","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000224","name":"سعد بن خالد بن سعد الحركان","id":"1169367487","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000225","name":"سعد بن عبدالعزيز بن سعد بن محمد بن هديان","id":"1164259804","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000226","name":"سعود جمعان محمد الدوسري","id":"1168281705","grade":"الثاني المتوسط","dept":"التعليم العام","comm":1,"note":""},{"seat":"083000227","name":"سعود عبدالله سعود الهزاع","id":"1164485375","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000228","name":"سلطان بن محمد بن تركي الهيضل","id":"1167650231","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000229","name":"سلمان بن علي بن محمد ال جبار الغامدي","id":"1170401366","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000230","name":"سليم عبدالله سليم قضعان","id":"1164146506","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000231","name":"سند ابن عبدالعزيز بن سند ال ركبان الدوسري","id":"1171443474","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000232","name":"عبدالرحمن احمد محمد العتيبي","id":"1160732234","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000233","name":"عبدالرحمن منصور عبدالرحمن ابوشائع","id":"1184075800","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000234","name":"عبدالعزيز بن مبارك بن خالد السباعي الدوسري","id":"1164119636","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000235","name":"عبدالعزيز عبدالرحمن بن شعافان الدوسري","id":"1172978056","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000236","name":"عبدالعزيز عبدالله ابراهيم القاسم","id":"1176789616","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000237","name":"عبدالعزيز مقرن عبدالعزيز المقرن","id":"1166082121","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000238","name":"عبدالله بن توفيق بن عبدالله بن ابراهيم الحيدر","id":"1164696716","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000239","name":"عبدالله بن عبدالعزيز بن بن عبدالرحمن بن عموش","id":"1165476985","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000240","name":"عبدالله صالح دخيل الدوسري","id":"1165212349","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000241","name":"عبدالله عبدالمحسن عبدالعزيز ال قاسم","id":"1165575174","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000242","name":"عبدالله محمد علي فرج","id":"4466054956","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000243","name":"عبدالمجيد يوسف ابراهيم القعيط","id":"1162397408","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000244","name":"عبدالمحسن ابن عبدالله بن عبدالعزيز بن سعد الصياحي","id":"1167973815","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000245","name":"عبدالمحسن عبدالعزيز بن ابراهيم العباس","id":"1162421182","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000246","name":"عبدالملك محمد حمد العتيبي","id":"1166066975","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000247","name":"عبدالوهاب بن نايف بن حبيب بن دغيمان البشري الحربي","id":"1165249747","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000248","name":"عثمان ياسر عثمان احمد خير السيد","id":"2471245437","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000249","name":"عزام خالد ابراهيم الهميم","id":"1166665909","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000250","name":"علي عمر زيد الفواز","id":"1166610855","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000251","name":"عمر سلمان غازي المطيري","id":"1166104958","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000252","name":"فارس ابن عبدالله بن محمد بن صالح الفيروز","id":"1165308857","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000253","name":"فارس بن تركي بن عبدالله آل ورثان","id":"1163351396","grade":"الثاني المتوسط","dept":"التعليم العام","comm":2,"note":""},{"seat":"083000254","name":"فراس محمد سعد البواردي","id":"1166090686","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000255","name":"فهد بن عبدالعزيز بن عبدالرحمن بن عموش","id":"1165476902","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000256","name":"فهد حمود عبدالله السهلي","id":"1171486127","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000257","name":"فهد عبدالله سعيد القحطاني","id":"1165791748","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000258","name":"فهد محمد فهد الدوسري","id":"1166085413","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000259","name":"فيصل عبدالهادي خلف الدوسري","id":"1164958694","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000260","name":"مؤيد عبدالله سالم الدوسري","id":"1161342876","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000261","name":"ماجد عبدالله محمد الودعاني","id":"1162821126","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000262","name":"مالك بن بدر بن علي العبدالله التميمي","id":"1161217789","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000263","name":"محمد ابراهيم عبدالعزيز سعود","id":"1166989200","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000264","name":"محمد ابن بدر بن محمد بن خالد العصيمي العتيبي","id":"1165655067","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000265","name":"محمد بن بندر بن محمد عسيري","id":"1171031048","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000266","name":"محمد بن سالم بن علي الحقيلي","id":"1161905490","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000267","name":"محمد بن سامي بن محمد الخميسه","id":"1168027850","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000268","name":"محمد بن صالح بن محمد العميري","id":"1182841989","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000269","name":"محمد تركي ابراهيم فارس","id":"1165213123","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000270","name":"محمد عبد الهادي دلي الظفيري","id":"1163317520","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000271","name":"محمد عبدالله محمد الدوسري","id":"1166479798","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000272","name":"محمد فهاد محمد الدوسري","id":"1168496428","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000273","name":"محمد فواد محمد الفرج","id":"1165540624","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000274","name":"محمد مؤيد محمد نصرالدين الهوساوي","id":"1166946143","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000275","name":"نايف سعود سالم البقمي","id":"1168582466","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000276","name":"وليدبن سعيد بن سعد بالخير المالكي","id":"1163358904","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000277","name":"يزن ايمن بن حسن هوساوى","id":"1162933681","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000278","name":"يزن بن محمد بن عبدالرحمن بن عبدالعزيز القباع","id":"1166042356","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"083000279","name":"يوسف معاذ يوسف العويس","id":"1166066454","grade":"الثاني المتوسط","dept":"التعليم العام","comm":3,"note":""},{"seat":"093000300","name":"احمد نايف حبيب الحربي","id":"1161163215","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000301","name":"الوليد خالد نصيب المبروك","id":"1165604354","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000302","name":"بسام بن عبدالوهاب بن حسن بن يحيى خسافي الفيفي","id":"1157914282","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000303","name":"تركي بن منصور بن سلطان المسبحي","id":"1161313000","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000304","name":"تركي مطلق ظافر الدوسري","id":"1157488832","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000305","name":"تركي منيف هجاد العتيبي","id":"1160099113","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000306","name":"حسن بن عبيد بن رجاء الشماسي السبيعي","id":"1163203910","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000307","name":"خالد بن سعد بن سعد بن عون","id":"1161770613","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000308","name":"خالد سامي ابن نواف المطيري","id":"1165724194","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000309","name":"ذياب محسن علي اليامي","id":"1166642015","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000310","name":"راشد فهد معيض المطيري","id":"1162729709","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000311","name":"رواف ماهر طويرش الحارثي","id":"1172779694","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000312","name":"ريان فهد علي القحطاني","id":"1161649106","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000313","name":"زياد بن خالد بن ابراهيم السبعان","id":"1157910587","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000314","name":"سالم بن وليد بن سالم ال عنيزان","id":"1162465965","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000315","name":"سالم محمد سالم الدوسري","id":"1164041806","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000316","name":"سطام بن سليمان بن صالح العبدالعزيز","id":"1161811870","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000317","name":"سعود عبدالاله شباب المطيري","id":"1167077955","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000318","name":"سعود عبدالعزيز عبدالله العبدالله","id":"1177588397","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000319","name":"سعود عبدالله سعود الهويشل","id":"1162899023","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000320","name":"سعود ماجد محمد القحطاني","id":"1165812569","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000321","name":"سعيد بن محمد بن سعيد بن ظافر آل سعد الخثعمي","id":"1160785687","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000322","name":"سلطان فرج حسن العتيبي","id":"1158914554","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000323","name":"عبد العزيز بن عبد الرحمن بن محمد أبو حبيش","id":"1164458646","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000324","name":"عبدالرحمن خالد عبدالله العلي","id":"1159950557","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000325","name":"عبدالرحمن عبدالله محمد الحداد","id":"1160114615","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000326","name":"عبدالعزيز تركي خلف المطيري","id":"1159671724","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000327","name":"عبدالعزيز شتوي ثلاب القحطاني","id":"1161293327","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000328","name":"عبدالعزيز محمد بن سعد بن شيحان","id":"1158782449","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000329","name":"عبدالعزيز هشام محمد الجرفين","id":"1162449118","grade":"الثالث المتوسط","dept":"التعليم العام","comm":4,"note":""},{"seat":"093000330","name":"عبداللطيف عبدالعزيز صالح الحصين","id":"1173604156","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000331","name":"عبدالله ابراهيم علي العزي","id":"1158865442","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000332","name":"عبدالله احمد عبدالله الزهراني","id":"1159446796","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000333","name":"عبدالله بن راشد بن عبدالعزيز الشويبي","id":"1158858231","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000334","name":"عبدالله منصور بن عبدالله آل خرعان","id":"1159242336","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000335","name":"عزام بن وليد بن علي الجخيدب","id":"1157173624","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000336","name":"علي محمد علي ال مسلم","id":"1159356870","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000337","name":"عمار احمد سعيد الغامدي","id":"1162497273","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000338","name":"فهد بن طلال بن فهد القحطاني","id":"1161086879","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000339","name":"فهد حمد دخيل القحطاني","id":"1161487697","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000340","name":"فهد سعد زيد الشايقي","id":"1158196756","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000341","name":"فهد عبدالله سعود الهويشل","id":"1162899304","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000342","name":"فيصل بن حسن بن حمد بن مقبول","id":"1161688930","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000343","name":"فيصل عبدالعزيز محمد المزيد","id":"1164038810","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000344","name":"فيصل محمد حامد الشهري","id":"1161288160","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000345","name":"مؤيد شفيق محمد كميت","id":"1163111576","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000346","name":"مؤيد عبدالله زيد التميمي","id":"1162641573","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000347","name":"محمد بن فيصل بن جاسر الجويسر","id":"1160455919","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000348","name":"محمد بن مناحي بن محمد الدوسري","id":"1160474324","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000349","name":"محمد عبدالرحمن بن محمد التميمي","id":"1170337784","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000350","name":"محمد عبدالله محمد الجش","id":"1162567711","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000351","name":"محمد نايف محمد الضرغام","id":"1160241665","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000352","name":"مروان بن سالم بن احمد باعبد","id":"1158695534","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000353","name":"مشاري عبدالله مشاري الدوسري","id":"1162493355","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000354","name":"ناصر فهد معيض المطيري","id":"1159029048","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000355","name":"يوسف بن عمر بن فهاد الشمري","id":"1160526073","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000356","name":"يوسف محمد حمود عبيد","id":"2339742542","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"093000357","name":"يوسف محمد يوسف الغامدي","id":"1173132018","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":""},{"seat":"","name":"عبد الله فؤاد - التاره","id":"3677869020","grade":"الثالث المتوسط","dept":"التعليم العام","comm":5,"note":"بدون رقم جلوس في الملف الأصلي"}];
+    const COMM_SUMMARY = [{"comm":1,"count":27,"grade":"الثاني المتوسط"},{"comm":2,"count":27,"grade":"الثاني المتوسط"},{"comm":3,"count":26,"grade":"الثاني المتوسط"},{"comm":4,"count":30,"grade":"الثالث المتوسط"},{"comm":5,"count":29,"grade":"الثالث المتوسط"},{"comm":6,"count":27,"grade":"الأول المتوسط"},{"comm":7,"count":27,"grade":"الأول المتوسط"},{"comm":8,"count":27,"grade":"الأول المتوسط"}];
+
+    const queryInput = document.getElementById('queryInput');
+    const clearBtn = document.getElementById('clearBtn');
+    const searchBtn = document.getElementById('searchBtn');
+    const resultsArea = document.getElementById('resultsArea');
+    const overviewToggle = document.getElementById('overviewToggle');
+    const overviewPanel = document.getElementById('overviewPanel');
+    const overviewArrow = document.getElementById('overviewArrow');
+    const commGrid = document.getElementById('commGrid');
+    const toastEl = document.getElementById('toast');
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    function toWesternDigits(str) {
+      return String(str || '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+                              .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+    }
+
+    function normalizeArabic(str) {
+      return toWesternDigits(str)
+        .replace(/[ً-ٰٟـ]/g, '') // diacritics & tatweel
+        .replace(/[إأآٱ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/[ىئ]/g, 'ي')
+        .replace(/ؤ/g, 'و')
+        .replace(/عبد\s+/g, 'عبد')
+        .replace(/ابن/g, 'بن')
+        .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .toLowerCase();
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function maskId(id) {
+      const s = String(id || '');
+      if (s.length <= 4) return s;
+      return '••••••' + s.slice(-4);
+    }
+
+    // Precompute normalized fields for instant search
+    const INDEXED_STUDENTS = STUDENTS.map((s, idx) => ({
+      ...s,
+      _idx: idx,
+      _normName: normalizeArabic(s.name),
+      _normId: toWesternDigits(s.id).replace(/\D/g, ''),
+      _normSeat: toWesternDigits(s.seat).replace(/\D/g, '')
+    }));
+
+    // Render committee summary grid
+    commGrid.innerHTML = COMM_SUMMARY.map(c => {
+      const loc = COMMITTEE_LOCATIONS[c.comm] ? `<span>${escapeHtml(COMMITTEE_LOCATIONS[c.comm])}</span>` : '';
+      return `
+        <div class="comm-tile">
+          <strong>لجنة ${c.comm}</strong>
+          <span>${escapeHtml(c.grade)}</span>
+          ${loc}
+          <span class="comm-cnt">${c.count} طالب</span>
+        </div>
+      `;
+    }).join('');
+
+    overviewToggle.addEventListener('click', () => {
+      const isOpen = overviewPanel.classList.toggle('open');
+      overviewToggle.setAttribute('aria-expanded', String(isOpen));
+      overviewArrow.textContent = isOpen ? '▴' : '▾';
+    });
+
+    function findMatches(rawQuery) {
+      const q = normalizeArabic(rawQuery);
+      if (!q) return { type: 'empty', items: [] };
+
+      const digitsOnly = toWesternDigits(rawQuery).replace(/\s+/g, '');
+      const isNumeric = /^\d+$/.test(digitsOnly);
+
+      if (isNumeric) {
+        // Exact ID or Seat first
+        const exact = INDEXED_STUDENTS.filter(s => s._normId === digitsOnly || s._normSeat === digitsOnly);
+        if (exact.length > 0) return { type: 'exact_id', items: exact };
+        const partial = INDEXED_STUDENTS.filter(s => s._normId.includes(digitsOnly) || s._normSeat.includes(digitsOnly));
+        return { type: 'partial_id', items: partial };
+      }
+
+      const tokens = q.split(' ').filter(Boolean);
+      const matched = INDEXED_STUDENTS.filter(s =>
+        tokens.every(t => s._normName.includes(t))
+      );
+      return { type: 'name', items: matched };
+    }
+
+    function renderTicket(student, revealFullId = false) {
+      const loc = (COMMITTEE_LOCATIONS[student.comm] || '').trim();
+      const seatText = student.seat ? escapeHtml(student.seat) : 'غير مسجل';
+      const idText = revealFullId ? escapeHtml(student.id) : escapeHtml(maskId(student.id));
+      const noteHtml = student.note
+        ? `<div class="note-box">ملاحظة: ${escapeHtml(student.note)}</div>`
+        : '';
+
+      resultsArea.innerHTML = `
+        <article class="ticket-card">
+          <div class="ticket-top">
+            <div class="ticket-top-title">
+              <span>بطاقة مقر اللجنة</span>
+            </div>
+            <span class="grade-chip">${escapeHtml(student.grade)}</span>
+          </div>
+          <div class="ticket-body">
+            <div class="student-name-label">اسم الطالب</div>
+            <h2 class="student-name">${escapeHtml(student.name)}</h2>
+
+            <div class="committee-hero">
+              <div class="committee-hero-label">رقم اللجنة</div>
+              <div class="committee-number">لجنة ${escapeHtml(student.comm)}</div>
+              ${loc ? `<div class="committee-location">${escapeHtml(loc)}</div>` : ''}
+            </div>
+
+            <div class="details-grid">
+              <div class="detail-item">
+                <div class="detail-label">رقم الجلوس</div>
+                <div class="detail-value">${seatText}</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">رقم الهوية</div>
+                <div class="detail-value">${idText}</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">الصف الدراسي</div>
+                <div class="detail-value rtl-val">${escapeHtml(student.grade)}</div>
+              </div>
+              <div class="detail-item">
+                <div class="detail-label">القسم</div>
+                <div class="detail-value rtl-val">${escapeHtml(student.dept)}</div>
+              </div>
+            </div>
+
+            ${noteHtml}
+
+            <div class="ticket-actions">
+              <button type="button" class="btn-secondary gold" id="printBtn">طباعة / حفظ PDF</button>
+              ${student.seat ? `<button type="button" class="btn-secondary" id="copySeatBtn">نسخ رقم الجلوس</button>` : ''}
+              <button type="button" class="btn-secondary" id="newSearchBtn">بحث جديد</button>
+            </div>
+          </div>
+        </article>
+      `;
+      resultsArea.classList.add('visible');
+
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+      document.getElementById('newSearchBtn').addEventListener('click', () => {
+        queryInput.value = '';
+        clearBtn.classList.remove('visible');
+        resultsArea.classList.remove('visible');
+        resultsArea.innerHTML = '';
+        queryInput.focus();
+      });
+      const copySeatBtn = document.getElementById('copySeatBtn');
+      if (copySeatBtn) {
+        copySeatBtn.addEventListener('click', () => copyText(student.seat, 'تم نسخ رقم الجلوس'));
+      }
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast(successMsg))
+          .catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('تعذّر النسخ تلقائياً');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function renderMatchesList(items) {
+      const shown = items.slice(0, 20);
+      resultsArea.innerHTML = `
+        <div class="matches-card">
+          <div class="matches-header">
+            <span>اختر اسمك من القائمة</span>
+            <span class="matches-count">${items.length} نتيجة</span>
+          </div>
+          <div class="matches-list">
+            ${shown.map(s => `
+              <button type="button" class="match-item" data-idx="${s._idx}">
+                <div>
+                  <span class="match-name">${escapeHtml(s.name)}</span>
+                  <span class="match-meta">${escapeHtml(s.grade)} · هوية: ${escapeHtml(maskId(s.id))}</span>
+                </div>
+                <span class="match-pill">لجنة ${escapeHtml(s.comm)}</span>
+              </button>
+            `).join('')}
+          </div>
+          ${items.length > 20 ? `<p class="search-hint" style="margin:10px 0 0;">تم عرض أول 20 نتيجة، أضف الاسم الثاني أو الأخير لتضييق البحث.</p>` : ''}
+        </div>
+      `;
+      resultsArea.classList.add('visible');
+
+      resultsArea.querySelectorAll('.match-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-idx'));
+          const st = INDEXED_STUDENTS[idx];
+          if (st) renderTicket(st, false);
+        });
+      });
+    }
+
+    function renderMessage(title, desc) {
+      resultsArea.innerHTML = `
+        <div class="status-box">
+          <h3>${escapeHtml(title)}</h3>
+          <p>${escapeHtml(desc)}</p>
+        </div>
+      `;
+      resultsArea.classList.add('visible');
+    }
+
+    function executeSearch(triggeredByButton = false) {
+      const raw = queryInput.value.trim();
+      clearBtn.classList.toggle('visible', raw.length > 0);
+
+      if (!raw) {
+        if (triggeredByButton) {
+          renderMessage('الرجاء إدخال الاسم أو رقم الهوية', 'اكتب اسم الطالب (أو جزءاً منه) أو رقم الهوية الوطنية ثم اضغط عرض مقر اللجنة.');
+        } else {
+          resultsArea.classList.remove('visible');
+          resultsArea.innerHTML = '';
+        }
+        return;
+      }
+
+      const { type, items } = findMatches(raw);
+      if (items.length === 0) {
+        if (triggeredByButton || raw.length >= 3) {
+          renderMessage('لم يتم العثور على نتيجة مطابقة', 'تأكد من صحة كتابة الاسم أو رقم الهوية الوطنية (أو راجع الكنترول في المدرسة).');
+        }
+        return;
+      }
+
+      if (items.length === 1) {
+        renderTicket(items[0], type === 'exact_id');
+      } else {
+        renderMatchesList(items);
+      }
+    }
+
+    searchBtn.addEventListener('click', () => executeSearch(true));
+    queryInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        executeSearch(true);
+      }
+    });
+    queryInput.addEventListener('input', () => {
+      const val = queryInput.value.trim();
+      clearBtn.classList.toggle('visible', val.length > 0);
+      if (val.length === 0) {
+        resultsArea.classList.remove('visible');
+        resultsArea.innerHTML = '';
+      } else if (val.length >= 2) {
+        executeSearch(false);
+      }
+    });
+    clearBtn.addEventListener('click', () => {
+      queryInput.value = '';
+      clearBtn.classList.remove('visible');
+      resultsArea.classList.remove('visible');
+      resultsArea.innerHTML = '';
+      queryInput.focus();
+    });
+  </script>
+</body>
+</html>
